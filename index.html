@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="韩语单词" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#4a6cf7" />
+<link rel="icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>韩语背单词</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+  <main id="main">
+
+    <!-- ============ 学习（单词） ============ -->
+    <section class="view on" id="v-home">
+      <div class="greet">
+        <div class="greetHi" id="greetHi">你好</div>
+        <div class="greetSub" id="greetSub"></div>
+      </div>
+
+      <div class="bookCard" id="bookCard">
+        <div class="bcTop">
+          <span class="bcTag" id="bcTag">教材同步</span>
+          <span class="bcLevel" id="bcLevel">初级</span>
+        </div>
+        <div class="bcName" id="bcName">延世韩国语 1</div>
+        <div class="bcSubRow">
+          <span class="bcSub" id="bcSub"></span>
+          <span class="bcArrow">切换 ›</span>
+        </div>
+        <div class="bcProgRow">
+          <div class="bcBar"><i id="bcBar"></i></div>
+          <span class="bcPct" id="bcPct">0%</span>
+        </div>
+      </div>
+
+      <div class="todayCard">
+        <div class="ring" id="ring"><div class="ringIn"><b id="ringNum">0</b><span>今日</span></div></div>
+        <div class="todayMeta">
+          <div class="tmRow">
+            <div class="tm"><b id="tDue">0</b><span>待复习</span></div>
+            <div class="tm"><b id="tNew">0</b><span>新词</span></div>
+            <div class="tm"><b id="tMaster">0</b><span>已掌握</span></div>
+          </div>
+          <div class="tmSub" id="tSub">今日已学 0 词</div>
+        </div>
+      </div>
+
+      <button class="cta" id="startBtn">开始学习</button>
+      <button class="cta ghostCta" id="cramBtn">整本过一遍<span>不按排程 · 按课顺序刷完整本</span></button>
+      <button class="cta ghostCta" id="spellBtn">拼写复习<span>看中文写韩语 · 拼错的会回到记忆曲线</span></button>
+
+      <div class="entryGrid">
+        <button class="entry" data-go="browse"><i class="ic">☰</i><b>词库</b><span>搜索 · 生词本</span></button>
+        <button class="entry" data-go="books"><i class="ic">▤</i><b>换词书</b><span id="entryBookCount">7 本可选</span></button>
+        <button class="entry" data-go="store"><i class="ic">＋</i><b>词书中心</b><span>在线搜索 · 添加</span></button>
+        <button class="entry" data-go="stats"><i class="ic">◪</i><b>统计</b><span>打卡 · 进度</span></button>
+      </div>
+    </section>
+
+    <!-- ============ 学习卡片 ============ -->
+    <section class="view" id="v-study">
+      <div class="studyHead">
+        <button class="iconBtn" id="quitBtn">‹</button>
+        <div class="sbar"><i id="learnBar"></i></div>
+        <span class="qInfo" id="qInfo">0/0</span>
+      </div>
+
+      <!-- 第一关：四选一 -->
+      <div class="qcard on" id="quiz">
+        <div class="wcChips" id="qChips"></div>
+        <div class="qWord" id="qWord"></div>
+        <div class="qRom" id="qRom"></div>
+        <div class="qEx" id="qEx"></div>
+        <div class="qAsk">这个单词的中文意思是？</div>
+        <div class="opts" id="opts"></div>
+        <div class="qFoot" id="qFoot"></div>
+      </div>
+
+      <!-- 第二关：详细释义 -->
+      <div class="wcard" id="card">
+        <div class="wcChips" id="cChips"></div>
+        <div class="ansBar" id="cResult"></div>
+
+        <div class="wcMain">
+          <div class="wcWordLine">
+            <div class="wcWord" id="cWord"></div>
+            <button class="starBtn" id="cStar">☆</button>
+            <button class="speakBig" id="cSpeak">🔊</button>
+          </div>
+          <div class="wcRom" id="cRom"></div>
+          <div class="posRow"><span class="posTag" id="cPos"></span><span class="hanjaTag" id="cHanja"></span></div>
+        </div>
+
+        <div class="wcAns" id="cAns">
+          <div class="meanLabel">单词课本 · 释义</div>
+          <div class="wcMean" id="cMain"></div>
+          <ol class="senses" id="cSenses"></ol>
+          <div class="wcStatus" id="cStatus"></div>
+
+          <div class="wcSec" id="exSec">
+            <div class="exHead">
+              <span class="exDot"></span><span class="exTip">点击例句听发音</span>
+              <span class="exSrc">语料 + 人工例句</span>
+            </div>
+            <div class="exs" id="cExs"></div>
+          </div>
+
+          <div class="wcSec" id="spkSec">
+            <div class="exHead">
+              <span class="exDot spk"></span><span class="exTip">🗣 口语里怎么说</span>
+              <span class="exSrc">真实对话</span>
+            </div>
+            <div class="spkTip" id="spkTip"></div>
+            <div class="exs" id="cSpk"></div>
+          </div>
+
+          <div class="wcSec" id="dtSec">
+            <h5><i class="secIc">✨</i>词典详解</h5>
+            <ul class="dtList" id="cDetail"></ul>
+          </div>
+
+          <div class="wcSec" id="conjSec" style="display:none">
+            <h5><i class="secIc">⇄</i>活用 · 变形</h5>
+            <div class="conjRow" id="cConj"></div>
+          </div>
+
+          <div class="wcSec" id="colSec" style="display:none">
+            <h5><i class="secIc">🔗</i>常用搭配</h5>
+            <div class="colList" id="cCol"></div>
+          </div>
+
+          <div class="wcSec" id="relSec">
+            <h5><i class="secIc">≈</i>近义 · 反义 · 联想词</h5>
+            <div class="wcRel" id="cRel"></div>
+          </div>
+        </div>
+
+        <div class="wcHint" id="cHint">轻点卡片查看释义</div>
+      </div>
+
+      <div class="studyBar" id="studyBar">
+        <div class="studyBarIn">
+          <button class="cta" id="barMain">继续</button>
+          <button class="cta ghostBar" id="barAlt">跳过</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 拼写复习 ============ -->
+    <section class="view" id="v-spell">
+      <div class="studyHead">
+        <button class="iconBtn" id="spBack">‹</button>
+        <div class="sbar"><i id="spellBar"></i></div>
+        <span class="qInfo" id="spellCount">0/0</span>
+      </div>
+
+      <div class="scard on">
+        <div class="spTop">看中文，写出韩语</div>
+        <div class="spMean" id="spMean"></div>
+        <div class="spPos" id="spPos"></div>
+        <input class="spInput" id="spInput" autocomplete="off" autocorrect="off"
+               autocapitalize="off" spellcheck="false" placeholder="输入韩语，或输罗马音" />
+        <div class="spTips" id="spTips"></div>
+        <div class="spRes" id="spRes"></div>
+      </div>
+
+      <div class="mini" style="margin-top:12px">
+        <button class="btn" id="spHintBtn">显示首字</button>
+        <button class="btn" id="spSkip">跳过这个词</button>
+      </div>
+      <button class="cta" id="spSubmit">提交</button>
+
+      <div class="panel" style="margin-top:12px">
+        <h3>本轮成绩</h3>
+        <p id="spStat">还没开始，点「提交」开始复习。</p>
+      </div>
+    </section>
+
+    <!-- ============ 听力 ============ -->
+    <section class="view" id="v-listen">
+      <h2 class="pageTitle">听力</h2>
+      <p class="pageSub">按组盲听 · 未学、待复习、生词本都能听</p>
+
+      <div class="lCard">
+        <div class="lTop">
+          <span class="lTag" id="lTag">未开始</span>
+          <span class="lProg" id="lProg"></span>
+        </div>
+        <div class="lWord" id="lWord">—</div>
+        <div class="lMean" id="lMean"></div>
+        <div class="lBarWrap"><i id="lBar"></i></div>
+        <div class="lCtrl">
+          <button class="iconPlay" id="lPlay">▶</button>
+          <button class="btn slim" id="lPrev">上一句</button>
+          <button class="btn slim" id="lNext">下一句</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>选一组开始</h3>
+        <div class="mini col">
+          <button class="btn" data-lmode="new">未学单词 <b id="lNewCount">0</b></button>
+          <button class="btn" data-lmode="due">需要复习 <b id="lDueCount">0</b></button>
+          <button class="btn" data-lmode="star">生词本 <b id="lStarCount">0</b></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>播放设置</h3>
+        <div class="field"><div><label for="lRate">语速</label><em>0.6 慢 ~ 1.2 快</em></div>
+          <input type="range" id="lRate" min="0.6" max="1.2" step="0.1" value="0.9" /></div>
+        <div class="field"><div><label for="lGap">每句间隔</label><em>留点时间回想</em></div>
+          <select id="lGap"><option value="800">0.8 秒</option><option value="1500" selected>1.5 秒</option><option value="2500">2.5 秒</option></select></div>
+        <div class="field"><div><label for="lRep">每句重复</label><em>听几遍</em></div>
+          <select id="lRep"><option value="1">1 遍</option><option value="2" selected>2 遍</option><option value="3">3 遍</option></select></div>
+        <div class="field"><div><label>自动播放下一句</label><em>连续磨耳朵</em></div>
+          <button class="switch on" id="lAuto"><i></i></button></div>
+        <div class="field"><div><label>显示中文</label><em>关掉就是纯盲听</em></div>
+          <button class="switch on" id="lZh"><i></i></button></div>
+      </div>
+    </section>
+
+    <!-- ============ 口语 ============ -->
+    <section class="view" id="v-speak">
+      <h2 class="pageTitle">口语</h2>
+      <p class="pageSub">韩剧式台词跟读 · 一句一句抠发音</p>
+
+      <div class="lCard">
+        <div class="lTop">
+          <span class="lTag" id="spTag">第 1 / 1 句</span>
+          <span class="lProg" id="spFrom"></span>
+        </div>
+        <div class="spKo" id="spKo">—</div>
+        <div class="spZh" id="spZh"></div>
+        <div class="lCtrl">
+          <button class="iconPlay" id="spPlay">▶</button>
+          <button class="btn slim" id="spSlow">0.6× 慢速</button>
+          <button class="btn slim" id="spShadow">跟读 3 秒</button>
+        </div>
+        <div class="spHint" id="spHint">点「跟读 3 秒」，倒计时结束会再放一遍原句给你对比。</div>
+      </div>
+
+      <div class="panel">
+        <h3>台词来源</h3>
+        <p>句子从当前词书的例句里抽出来，都带中文翻译。点「换词书」换一本书，台词也跟着换。</p>
+        <div class="mini">
+          <button class="btn" data-go="books">换词书</button>
+          <button class="btn" id="spNext">下一句</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 词书 ============ -->
+    <section class="view" id="v-books">
+      <h2 class="pageTitle">词书</h2>
+      <p class="pageSub">选一本开始背，进度独立保存</p>
+      <div id="bookList"></div>
+    </section>
+
+    <!-- ============ 词库 ============ -->
+    <section class="view" id="v-browse">
+      <h2 class="pageTitle">词库</h2>
+      <div class="searchWrap">
+        <input type="search" id="searchInput" placeholder="搜索韩语 / 中文 / 罗马音" />
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip on" data-f="all">全部</button>
+        <button class="chip" data-f="new">未学</button>
+        <button class="chip" data-f="learn">学习中</button>
+        <button class="chip" data-f="master">已掌握</button>
+        <button class="chip" data-f="wrong">生词本</button>
+      </div>
+      <div class="list" id="wordList"></div>
+    </section>
+
+    <!-- ============ 词书中心 ============ -->
+    <section class="view" id="v-store">
+      <h2 class="pageTitle">词书中心</h2>
+      <p class="pageSub">在线词书，搜索后一键添加到本机</p>
+      <div class="searchWrap">
+        <input type="search" id="storeSearch" placeholder="搜词书 · 教材名 · TOPIK" />
+      </div>
+      <div class="list" id="storeList"><div class="empty">正在加载在线词书…</div></div>
+
+      <div class="panel">
+        <h3>导入自己的词书</h3>
+        <p>JSON 格式：{ "name": "我的词书", "words": [ { "k": "물", "r": "mul", "p": "名词", "s": ["水"], "ex": [ { "k": "물 주세요.", "t": "请给我水。" } ] } ] }</p>
+        <div class="mini">
+          <button class="btn" id="storeImportBtn">选择 JSON 文件</button>
+          <button class="btn" id="storePasteBtn">粘贴 JSON</button>
+        </div>
+        <input type="file" id="storeImportFile" accept=".json,application/json" hidden />
+      </div>
+    </section>
+
+    <!-- ============ 统计 ============ -->
+    <section class="view" id="v-stats">
+      <h2 class="pageTitle">统计</h2>
+      <div class="statCards">
+        <div class="statCard"><b id="stStreak">0</b><span>连续打卡（天）</span></div>
+        <div class="statCard"><b id="stTotal">0</b><span>累计学过（词）</span></div>
+      </div>
+      <div class="panel">
+        <h3>最近 7 天</h3>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="panel">
+        <h3>本词书掌握情况</h3>
+        <div class="distBar"><i class="d1" id="d1"></i><i class="d2" id="d2"></i><i class="d3" id="d3"></i></div>
+        <div class="distLegend">
+          <span><i class="lg d1"></i>已掌握 <b id="lg1">0</b></span>
+          <span><i class="lg d2"></i>学习中 <b id="lg2">0</b></span>
+          <span><i class="lg d3"></i>未学 <b id="lg3">0</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 我的 ============ -->
+    <section class="view" id="v-settings">
+      <h2 class="pageTitle">我的</h2>
+
+      <div class="profile">
+        <div class="pfAvatar" id="pfAvatar">한</div>
+        <div class="pfBody">
+          <input class="pfName" id="pfName" maxlength="12" placeholder="起个昵称" />
+          <div class="pfSub" id="pfSub">本地档案 · 数据只存在这台设备</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>学习设置</h3>
+        <div class="field">
+          <div><label for="dailyNew">每日新词</label><em>不含复习量</em></div>
+          <input type="number" id="dailyNew" min="0" max="200" step="10" />
+        </div>
+        <div class="field">
+          <div><label for="rate">发音速度</label><em>0.6 慢 ~ 1.2 快</em></div>
+          <input type="range" id="rate" min="0.6" max="1.2" step="0.1" />
+        </div>
+        <div class="field">
+          <div><label>自动读音</label><em>出现新卡片时自动读</em></div>
+          <button class="switch" id="autoSpeak"><i></i></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>我的词书</h3>
+        <div class="mini">
+          <button class="btn" data-go="books">切换词书</button>
+          <button class="btn" data-go="store">词书中心</button>
+        </div>
+        <div class="mini">
+          <button class="btn" data-go="stats">学习统计</button>
+          <button class="btn" data-go="browse">词库与生词本</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>数据备份</h3>
+        <p>进度只存在本机浏览器，清理 Safari 数据会丢。建议每周导出一次。</p>
+        <div class="mini">
+          <button class="btn" id="exportBtn">导出备份</button>
+          <button class="btn" id="importBtn">导入备份</button>
+        </div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+
+      <div class="panel">
+        <h3>危险操作</h3>
+        <button class="btn danger" id="resetBtn">清空全部进度</button>
+      </div>
+
+      <div class="foot" id="foot"></div>
+    </section>
+
+  </main>
+
+  <nav>
+    <div class="navIn">
+      <button class="on" data-view="home"><span class="ico">◎</span>学习</button>
+      <button data-view="listen"><span class="ico">♪</span>听力</button>
+      <button data-view="speak"><span class="ico">✎</span>口语</button>
+      <button data-view="me"><span class="ico">☺</span>我的</button>
+    </div>
+  </nav>
+</div>
+
+<!-- 通用弹层 -->
+<div class="sheet" id="sheet">
+  <div class="sheetBody" id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="words-all.js"></script>
+<script src="words-topik56.js"></script>
+<script src="words-kr6000.js"></script>
+<script src="words-ex.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

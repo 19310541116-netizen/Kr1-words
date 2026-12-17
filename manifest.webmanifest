@@ -1,0 +1,16 @@
+{
+  "name": "韩语背单词",
+  "short_name": "韩语单词",
+  "description": "个人用韩语单词记忆应用，内置延世、TOPIK 等词书",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4a6cf7",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
